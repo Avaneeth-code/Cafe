@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Set the theme before first paint so dark mode does not flash white.
+    try { document.documentElement.dataset.theme = localStorage.getItem('cafe-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <title>COZY Cafe: menu and billing</title>
+  <meta name="claude:search" content="A cafe menu and billing website for counter orders. Add items to an order, see GST calculated, and generate a bill to download as a PDF.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand__mark" aria-hidden="true">☕</span><span id="shop-name">COZY Cafe</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#build">Customise</a>
+    </nav>
+    <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Dark theme">
+      <span class="theme-switch__track" aria-hidden="true">
+        <span class="theme-switch__stars">✦ ✧</span>
+        <span class="theme-switch__knob"><span class="theme-switch__sun">☀️</span><span class="theme-switch__moon">🌙</span></span>
+      </span>
+    </button>
+  </header>
+
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <h1 id="hero-title">Good food, warm cups, cozy corners.</h1>
+      <p>Pick your favourites, see the total with GST as you go, and get your bill in one tap.</p>
+      <a class="btn btn--accent" href="#menu">Order now</a>
+    </div>
+    <div class="hero__plates" aria-hidden="true">
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%231f4f59%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%22140%22%20fill%3D%22%23aab4b6%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%22130%22%20fill%3D%22%23d9e0e0%22%20/%3E%3Cg%20transform%3D%22rotate%28-22%20190%20165%29%22%3E%3Crect%20x%3D%2255%22%20y%3D%22132%22%20width%3D%22275%22%20height%3D%2272%22%20rx%3D%2236%22%20fill%3D%22%23cd8327%22/%3E%3Cpath%20d%3D%22M85%20148H295M75%20168H310M95%20188H285%22%20stroke%3D%22%23e8ad52%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2290%22%20r%3D%2236%22%20fill%3D%22%23eef2f0%22%20/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2290%22%20r%3D%2227%22%20fill%3D%22%23f7f4e4%22%20/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2284%22%20r%3D%224%22%20fill%3D%22%233f6b2f%22%20/%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2297%22%20r%3D%223%22%20fill%3D%22%233f6b2f%22%20/%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2270%22%20r%3D%2232%22%20fill%3D%22%23eef2f0%22%20/%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2270%22%20r%3D%2224%22%20fill%3D%22%23c8452f%22%20/%3E%3C/svg%3E" alt="">
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%230d5c5f%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%22135%22%20fill%3D%22%23f4b223%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22158%22%20r%3D%22112%22%20fill%3D%22%2300000018%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%22112%22%20fill%3D%22%23eef4f2%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2292%22%20fill%3D%22%2300000022%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%2286%22%20fill%3D%22%23b9773f%22%20/%3E%3Ccircle%20cx%3D%22172%22%20cy%3D%22128%22%20r%3D%2214%22%20fill%3D%22%23d9a874%22%20/%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%22116%22%20r%3D%227%22%20fill%3D%22%23d9a874%22%20/%3E%3Cpath%20d%3D%22M215%20165q22-18%2040%200q-18%2022-40%200z%22%20fill%3D%22%237d8b3a%22%20/%3E%3C/svg%3E" alt="">
+      <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23c9546a%22/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22158%22%20r%3D%22128%22%20fill%3D%22%2300000018%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%22128%22%20fill%3D%22%23fbfaf7%22%20/%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22150%22%20r%3D%22108%22%20fill%3D%22none%22%20stroke%3D%22%23dfe4e1%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22rotate%2814%20200%20150%29%22%3E%3Crect%20x%3D%22135%22%20y%3D%2292%22%20width%3D%22130%22%20height%3D%22130%22%20rx%3D%2214%22%20fill%3D%22%233a2017%22/%3E%3Crect%20x%3D%22135%22%20y%3D%2284%22%20width%3D%22130%22%20height%3D%22126%22%20rx%3D%2214%22%20fill%3D%22%235a3222%22/%3E%3Cpath%20d%3D%22M148%20120q30-30%2055%200t50-5M150%20170q25%2020%2050-5t50%208%22%20fill%3D%22none%22%20stroke%3D%22%232c170f%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22135%22%20r%3D%226%22%20fill%3D%22%23d9b27c%22%20/%3E%3Ccircle%20cx%3D%22226%22%20cy%3D%22166%22%20r%3D%227%22%20fill%3D%22%23d9b27c%22%20/%3E%3C/svg%3E" alt="">
+    </div>
+  </section>
+
+  <noscript><p class="notice">Turn on JavaScript to see the menu and make a bill.</p></noscript>
+
+  <div class="shell">
+    <main class="menu" id="menu" tabindex="-1">
+      <div id="menu-view">
+      <div class="menu__head">
+        <h2>Our menu</h2>
+        <p class="menu__note">Prices exclude GST.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+      <ul class="menu-grid" id="menu-grid"></ul>
+      </div>
+      <section class="builder" id="build" aria-labelledby="build-title" hidden>
+        <h1 id="build-title" tabindex="-1">Build your plate</h1>
+        <p>Choose a dish and the curry you want with it.</p>
+        <a class="btn btn--quiet builder__back" href="#menu">Back to menu</a>
+        <form id="builder-form">
+          <fieldset><legend>1. Dish</legend><div class="choices" id="base-choices"></div></fieldset>
+          <fieldset><legend>2. Curry</legend><div class="choices" id="curry-choices"></div></fieldset>
+          <div class="builder__result">
+            <p><span id="plate-name"></span> <strong id="plate-price"></strong></p>
+            <div class="builder__actions">
+              <button type="button" class="btn" id="builder-clear">✕ Clear selection</button>
+              <button type="submit" class="btn btn--accent" id="builder-add">Add to order</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <aside class="cart" id="cart" aria-labelledby="cart-title">
+      <div class="cart__head">
+        <h2 id="cart-title" tabindex="-1">Current order</h2>
+        <button type="button" class="btn btn--quiet cart__close" id="cart-close">Close</button>
+      </div>
+      <p class="cart__empty" id="cart-empty">No items yet. Add something from the menu to start a bill.</p>
+      <ul class="cart__lines" id="cart-lines"></ul>
+      <form class="details" id="details" novalidate>
+        <fieldset>
+          <legend>Customer (optional)</legend>
+          <label for="customer-name">Name</label>
+          <input id="customer-name" type="text" maxlength="60" autocomplete="off">
+          <label for="customer-phone">Phone number</label>
+          <input id="customer-phone" type="tel" maxlength="16" inputmode="tel" autocomplete="off" aria-describedby="phone-error">
+          <p class="field-error" id="phone-error" hidden>Enter a 10-digit number, or leave it blank.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Donation (optional, no GST)</legend>
+          <div class="choices" id="donation-choices">
+            <button type="button" class="btn" data-donation="0">None</button>
+            <button type="button" class="btn" data-donation="10">₹10</button>
+            <button type="button" class="btn" data-donation="20">₹20</button>
+            <button type="button" class="btn" data-donation="50">₹50</button>
+          </div>
+          <label for="donation">Other amount (₹)</label>
+          <input id="donation" type="number" min="0" max="10000" step="1" inputmode="decimal">
+        </fieldset>
+        <fieldset>
+          <legend>Payment method</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="payment" value="Cash" checked><span>💵 Cash</span></label>
+            <label class="choice"><input type="radio" name="payment" value="UPI"><span>📱 UPI</span></label>
+            <label class="choice"><input type="radio" name="payment" value="Card"><span>💳 Card</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <dl class="totals" id="cart-totals"></dl>
+      <div class="cart__actions">
+        <button type="button" class="btn btn--primary" id="generate" disabled>Generate bill</button>
+        <button type="button" class="btn btn--quiet" id="clear" disabled>Clear order</button>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bill-section" id="bill-section" aria-labelledby="bill-heading" hidden>
+    <div class="bill-toolbar">
+      <h2 id="bill-heading" tabindex="-1">Bill</h2>
+      <button type="button" class="btn btn--primary" id="print">Print</button>
+      <button type="button" class="btn" id="download">Download PDF</button>
+      <button type="button" class="btn btn--quiet" id="new-order">Start new order</button>
+      <p class="bill-toolbar__status" id="export-status" role="status"></p>
+    </div>
+    <article class="bill" id="bill"></article>
+  </section>
+
+  <footer class="site-footer">
+    <p class="site-footer__name">COZY Cafe</p>
+    <p id="shop-address"></p>
+    <ul class="social" id="social" aria-label="Follow us"></ul>
+  </footer>
+
+  <p class="print-fallback">No bill has been generated yet. Add items and choose Generate bill, then print.</p>
+
+  <div class="cart-bar" id="cart-bar">
+    <span id="cart-bar-summary">0 items</span>
+    <button type="button" class="btn btn--accent" id="cart-open" aria-controls="cart" aria-expanded="false">View order</button>
+  </div>
+
+  <p class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>
